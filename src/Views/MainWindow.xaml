@@ -1,0 +1,574 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Teams Direct Routing User Assigner"
+        Width="1240" Height="820" MinWidth="960" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI Variable Text"
+        Background="{DynamicResource WindowBrush}">
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBrush" Color="#F8F9FC"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SurfaceAltBrush" Color="#F3F4F8"/>
+        <SolidColorBrush x:Key="InputBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#292832"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#656473"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#E1E2EA"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#6264A7"/>
+        <SolidColorBrush x:Key="AccentDarkBrush" Color="#464775"/>
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#545690"/>
+        <SolidColorBrush x:Key="AccentSoftBrush" Color="#EFEEF8"/>
+        <SolidColorBrush x:Key="ButtonHoverBrush" Color="#F1F0F8"/>
+        <SolidColorBrush x:Key="DisabledSurfaceBrush" Color="#F1F1F4"/>
+        <SolidColorBrush x:Key="DisabledTextBrush" Color="#898894"/>
+        <SolidColorBrush x:Key="SelectedBrush" Color="#EDECF7"/>
+        <SolidColorBrush x:Key="AlternateRowBrush" Color="#FAFAFC"/>
+        <SolidColorBrush x:Key="SuccessBrush" Color="#107C10"/>
+        <SolidColorBrush x:Key="SuccessSoftBrush" Color="#EAF5EA"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#A4262C"/>
+        <SolidColorBrush x:Key="DangerSoftBrush" Color="#FDF1F1"/>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text"/>
+        </Style>
+        <Style x:Key="ButtonBaseStyle" TargetType="Button">
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Padding" Value="14,7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonChrome" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7" SnapsToDevicePixels="True">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                <Setter TargetName="ButtonChrome" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="{DynamicResource DisabledSurfaceBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="Button" BasedOn="{StaticResource ButtonBaseStyle}"/>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource ButtonBaseStyle}">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource AccentDarkBrush}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource ButtonBaseStyle}">
+            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource ButtonBaseStyle}">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style TargetType="ToggleButton">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="ToggleChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="ToggleChrome" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                <Setter TargetName="ToggleChrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ToggleChrome" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Background" Value="{DynamicResource InputBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="TextBoxChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="TextBoxChrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                <Setter TargetName="TextBoxChrome" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="TextBoxChrome" Property="Background" Value="{DynamicResource DisabledSurfaceBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemChrome" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemChrome" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemChrome" Property="Background" Value="{DynamicResource SelectedBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource AccentDarkBrush}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Background" Value="{DynamicResource InputBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="ComboChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" SnapsToDevicePixels="True">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="34"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ContentPresenter x:Name="SelectionPresenter" Content="{TemplateBinding SelectionBoxItem}"
+                                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                      ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                                      Margin="12,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                                      IsHitTestVisible="False" TextBlock.Foreground="{TemplateBinding Foreground}"/>
+                                    <ToggleButton x:Name="DropDownToggle" Grid.Column="1" Focusable="False" ClickMode="Press"
+                                                  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                        <ToggleButton.Template>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border x:Name="ArrowChrome" Background="Transparent" CornerRadius="0,7,7,0">
+                                                    <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                                                               Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ArrowChrome" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="ArrowChrome" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="ArrowChrome" Property="Opacity" Value="0.5"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </ToggleButton.Template>
+                                    </ToggleButton>
+                                </Grid>
+                            </Border>
+                            <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                                <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                        Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1" CornerRadius="7" Padding="3" SnapsToDevicePixels="True">
+                                    <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}" CanContentScroll="True"
+                                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ComboChrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="ComboChrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                <Setter TargetName="ComboChrome" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter TargetName="ComboChrome" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ComboChrome" Property="Background" Value="{DynamicResource DisabledSurfaceBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+        <Style TargetType="DataGridRow">
+            <Setter Property="MinHeight" Value="42"/>
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="{DynamicResource AlternateRowBrush}"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource SelectedBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource AccentDarkBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <DataTemplate x:Key="ActivityEntryTemplate">
+            <Grid Margin="8,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="64"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Timestamp}" FontFamily="Cascadia Mono" FontSize="10" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"/>
+                <Ellipse Grid.Column="1" Width="6" Height="6" Fill="{DynamicResource MutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock x:Name="ActivityMessage" Grid.Column="2" Text="{Binding Message}" FontSize="11" Foreground="{DynamicResource TextBrush}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Message}"/>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Kind}" Value="Success">
+                    <Setter TargetName="ActivityMessage" Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Kind}" Value="Error">
+                    <Setter TargetName="ActivityMessage" Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Kind}" Value="Warning">
+                    <Setter TargetName="ActivityMessage" Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="68"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="148"/>
+            <RowDefinition Height="34"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid Margin="24,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="Teams Direct Routing" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
+                    <TextBlock Text="User Number Assigner" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,1,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Name="ConnectionBadge" Background="{DynamicResource SurfaceAltBrush}" CornerRadius="14" Padding="10,6" Margin="0,0,12,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Name="ConnectionIndicator" Width="8" Height="8" Fill="#96959E" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Name="ConnectionStatus" Text="Disconnected" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <ToggleButton Name="ThemeToggle" Content="&#xE708;" Margin="0,0,8,0" ToolTip="Switch to dark mode"
+                                  AutomationProperties.Name="Switch to dark mode"/>
+                    <Button Name="ConnectButton" Content="Connect" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                    <Button Name="DisconnectButton" Content="Disconnect" Style="{StaticResource DangerButton}" IsEnabled="False" Visibility="Collapsed"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="16,12,16,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="35*" MinWidth="320"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="65*" MinWidth="560"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" CornerRadius="11" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="16">
+                <Border.Effect>
+                    <DropShadowEffect Color="#25243A" BlurRadius="18" ShadowDepth="1" Opacity="0.07"/>
+                </Border.Effect>
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Users" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <Button Content="&#xE946;" Style="{StaticResource IconButton}" Width="24" Height="24" MinHeight="24"
+                                    FontSize="12" Margin="6,0,0,0" ToolTip="Only active standard user accounts with Teams and Phone System features are listed. Resource accounts, guests, disabled, soft-deleted and ineligible accounts are excluded. Enterprise Voice does not have to be enabled yet."
+                                    AutomationProperties.Name="User search eligibility information"/>
+                        </StackPanel>
+                        <TextBlock Text="Search by UPN" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,2,0,12"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="36"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <TextBox Name="SearchBox" Padding="36,7,10,7" ToolTip="Search by full UPN or part of a UPN. Results are limited to 100."/>
+                                <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource MutedBrush}"
+                                           Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                <TextBlock Name="SearchHint" Text="Search by UPN or part of a UPN..." Margin="36,0,0,0"
+                                           VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" IsHitTestVisible="False"/>
+                            </Grid>
+                            <Button Name="RefreshButton" Grid.Column="2" Content="&#xE72C;" Style="{StaticResource IconButton}"
+                                    ToolTip="Refresh search results" AutomationProperties.Name="Refresh search results" IsEnabled="False"/>
+                        </Grid>
+                    </StackPanel>
+                    <ProgressBar Name="LoadingBar" DockPanel.Dock="Top" Height="3" IsIndeterminate="False" Margin="0,0,0,8"
+                                 Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource SurfaceAltBrush}"/>
+                    <Grid>
+                        <DataGrid Name="UsersGrid" AutoGenerateColumns="False" IsReadOnly="True" AlternationCount="2"
+                                  SelectionMode="Single" SelectionUnit="FullRow" CanUserAddRows="False" GridLinesVisibility="None"
+                                  RowHeaderWidth="0" HeadersVisibility="Column" BorderThickness="0" Background="{DynamicResource SurfaceBrush}"
+                                  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="User" Binding="{Binding DisplayName}" Width="*" MinWidth="110"/>
+                                <DataGridTextColumn Header="UPN" Binding="{Binding UserPrincipalName}" Width="1.25*" MinWidth="130"/>
+                                <DataGridTextColumn Header="Phone" Binding="{Binding LineUri}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <Border Name="UsersEmptyState" Background="{DynamicResource SurfaceBrush}" Visibility="Visible">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="260" Margin="16">
+                                <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="25" Foreground="{DynamicResource AccentBrush}"
+                                           HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                                <TextBlock Name="UsersEmptyTitle" Text="Find a Teams user" FontSize="15" FontWeight="SemiBold" TextAlignment="Center"/>
+                                <TextBlock Name="UsersEmptyMessage" Text="Search by UPN to find active Teams Phone users."
+                                           FontSize="12" Foreground="{DynamicResource MutedBrush}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="{DynamicResource SurfaceBrush}" CornerRadius="11" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                <Border.Effect>
+                    <DropShadowEffect Color="#25243A" BlurRadius="18" ShadowDepth="1" Opacity="0.07"/>
+                </Border.Effect>
+                <DockPanel LastChildFill="True">
+                    <Border DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="0,1,0,0" Padding="20,12" CornerRadius="0,0,11,11">
+                        <DockPanel>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Export" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="CSV" FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
+                            </StackPanel>
+                            <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button Name="ExportButton" Content="Export search results" IsEnabled="False" Margin="0,0,8,0" Padding="10,6"/>
+                                <Button Name="ExportAllVoiceUsersButton" Content="Export all voice-enabled users" IsEnabled="False"
+                                        ToolTip="Exports all users with Enterprise Voice enabled; this is not limited to the 100 search results."
+                                        Padding="10,6"/>
+                            </WrapPanel>
+                        </DockPanel>
+                    </Border>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="16">
+                            <Border Name="SelectedProfile" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                    BorderThickness="1" CornerRadius="9" Padding="12" Visibility="Collapsed">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="44" Height="44" CornerRadius="22" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Center">
+                                        <TextBlock Name="AvatarInitials" Text="U" Foreground="{DynamicResource AccentDarkBrush}" FontSize="15"
+                                                   FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,16,0">
+                                        <TextBlock Name="SelectedName" Text="No user selected" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Name="SelectedUpn" Text="" Foreground="{DynamicResource MutedBrush}" FontSize="12"
+                                                   Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" MinWidth="130">
+                                        <TextBlock Text="PHONE NUMBER" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/>
+                                        <TextBlock Name="ProfilePhone" Text="Not assigned" FontSize="12" FontWeight="SemiBold" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <Border Name="SelectedEmptyState" Background="{DynamicResource SurfaceAltBrush}" CornerRadius="9" Padding="12" Visibility="Visible">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="22" Foreground="{DynamicResource AccentBrush}"
+                                               VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Select a user" FontSize="14" FontWeight="SemiBold"/>
+                                        <TextBlock Text="User details and configuration will appear here." FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="Phone Configuration" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,4"/>
+                            <TextBlock Text="Assign or remove the user's Direct Routing number." FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="138"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Phone number" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12"/>
+                                <TextBox Name="PhoneNumberBox" Grid.Column="1" Margin="0,0,8,0" ToolTip="Enter a Direct Routing number in tel:+E.164 format"/>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                    <Button Name="AssignNumberButton" Content="Assign number" Style="{StaticResource PrimaryButton}" IsEnabled="False" Padding="12,7"/>
+                                    <Button Name="RemoveNumberButton" Content="Remove" Style="{StaticResource DangerButton}" IsEnabled="False"
+                                            Margin="8,0,0,0" ToolTip="Remove the user's assigned phone number" Padding="12,7"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Separator Margin="0,14,0,12" Background="{DynamicResource BorderBrush}"/>
+                            <TextBlock Text="Policy Configuration" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="Manage voice routing, calling and tenant dial-plan policies." FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="138"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="124"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="Voice routing policy" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12"/>
+                                <ComboBox Name="VoicePolicyBox" Grid.Row="0" Grid.Column="1" Margin="0,0,8,0"/>
+                                <Button Name="AssignVoicePolicyButton" Grid.Row="0" Grid.Column="2" Content="Assign policy" IsEnabled="False"/>
+                                <TextBlock Grid.Row="2" Text="Calling policy" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12"/>
+                                <ComboBox Name="CallingPolicyBox" Grid.Row="2" Grid.Column="1" Margin="0,0,8,0"/>
+                                <Button Name="AssignCallingPolicyButton" Grid.Row="2" Grid.Column="2" Content="Assign policy" IsEnabled="False"/>
+                                <TextBlock Grid.Row="4" Text="Tenant dial plan" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="12"/>
+                                <ComboBox Name="DialPlanBox" Grid.Row="4" Grid.Column="1" Margin="0,0,8,0"/>
+                                <Button Name="AssignDialPlanButton" Grid.Row="4" Grid.Column="2" Content="Assign plan" IsEnabled="False"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Margin="16,0,16,8" Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="12,8">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Activity" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="2,0,12,0"/>
+                    <TextBlock Name="StatusText" Grid.Column="1" Text="Ready" VerticalAlignment="Center"
+                               Foreground="{DynamicResource MutedBrush}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                    <ProgressBar Name="ActivityProgress" Grid.Column="2" Width="64" Height="4" Margin="0,0,12,0"
+                                 IsIndeterminate="True" Visibility="Collapsed" Foreground="{DynamicResource AccentBrush}"
+                                 Background="{DynamicResource SurfaceAltBrush}" VerticalAlignment="Center"/>
+                    <Button Name="ClearActivityButton" Grid.Column="3" Content="Clear" MinHeight="26" Padding="8,3"
+                            FontSize="11" ToolTip="Clear activity history"/>
+                </Grid>
+                <ListBox Name="ActivityLogList" ItemTemplate="{StaticResource ActivityEntryTemplate}" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.CanContentScroll="True" SelectionMode="Single"/>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="3" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+            <Grid Margin="20,0">
+                <TextBlock Name="FooterLinks" VerticalAlignment="Center" FontSize="10" Foreground="{DynamicResource MutedBrush}"
+                           TextWrapping="NoWrap" TextTrimming="CharacterEllipsis">
+                    <Run Text="© 2026 Erik Kleefeldt"/>
+                    <Run Text="  ·  "/>
+                    <Hyperlink NavigateUri="https://www.erik365.blog" Foreground="{DynamicResource AccentDarkBrush}">www.erik365.blog</Hyperlink>
+                    <Run Text="  ·  "/>
+                    <Run Text="Use at your own risk; provided as-is, without warranty or liability."/>
+                </TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
